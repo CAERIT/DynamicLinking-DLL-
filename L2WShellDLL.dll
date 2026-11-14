@@ -7,7 +7,7 @@
 #define MAX_LINE 1024
 #define MAX_ARGS 16
 
-int __cdecl __declspec(dllimport) ParseCommand(char *line, char *args[], int limit)
+__declspec(dllexport) int __cdecl ParseCommand(char *line, char *args[], int limit)
 {
     int count = 0;
     char *readp = line;
@@ -131,14 +131,14 @@ __declspec(dllexport) int __stdcall ExecuteCommand(const char *windows_verb, con
     return (int)code;
 }
 
-int __cdecl ExecuteCommandWrapper(const char *verb, const char *const args[], int argc)
+__declspec(dllexport) int __cdecl ExecuteCommandWrapper(const char *verb, const char *const args[], int argc)
 {
     return ExecuteCommand(verb, args, argc);
 }
-#pragma comment(linker, "/export:ExecuteCommand=ExecuteCommandWrapper")
+//#pragma comment(linker, "/export:ExecuteCommand=ExecuteCommandWrapper")
 
-static __declspec(dllexport) void HiddenFunction(void) {}
+static void HiddenFunction(void) {}
 
 __declspec(dllexport) int ExportedVar = 42;
 
-#pragma comment(linker, "/export:MissingExport")
+//#pragma comment(linker, "/export:MissingExport")
